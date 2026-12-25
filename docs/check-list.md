@@ -8,7 +8,7 @@ One checkbox per step — this file tracks **step-level progress only**. Detaile
 - Verification commands assume the command prefix from plan section 4.0: `PHP=/c/Users/lenovo/.config/herd/bin/php85/php.exe`, run from `/d/Projects/laravel_herd_projects/dimgent-com-qwen-local`; frontend checks via `npm run build|types:check|check`.
 - Decisions are frozen in plan section 1.1 — do not re-decide anything while executing.
 
-**Status:** 1 / 13 steps complete. Launch gate: not passed.
+**Status:** 2 / 13 steps complete. Launch gate: not passed.
 
 ## Steps
 
@@ -17,8 +17,8 @@ One checkbox per step — this file tracks **step-level progress only**. Detaile
   - Baseline green: `"$PHP" artisan test --compact` (full existing suite) and `npm run build`
   - `PROGRESS.md` updated with the baseline results
 
-- [ ] **Step 2 — Strip auth: backend** (date: ____)
-  - `route:list --except-vendor` shows no login/register/password/verification/two-factor/passkeys/dashboard/settings routes; Fortify route registration disabled (plan [VERIFY #5])
+- [x] **Step 2 — Strip auth: backend** (date: 2026-12-25)
+  - Full `route:list` (incl. vendor routes) shows no login/register/password/verification/two-factor/passkeys/dashboard/settings/`.well-known/passkey-endpoints` routes; Fortify route registration disabled via `Fortify::ignoreRoutes()` (plan [VERIFY #5])
   - Deleted: `routes/settings.php`, `app/Providers/FortifyServiceProvider.php`, `config/fortify.php`, `app/Actions/Fortify/`, `app/Http/Controllers/Settings/`, auth/settings/dashboard tests
   - `HandleInertiaRequests::share()` no longer shares `auth`/`sidebarOpen`; full test suite green
 

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Boost\BoostManager;
+use Laravel\Fortify\Fortify;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,7 +18,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // The auth surface is stripped (plan section 1.1). The vendor Fortify
+        // provider registers auth + passkeys routes during its boot(); calling
+        // ignoreRoutes() here — the register phase runs before any boot phase —
+        // stops that registration while the package stays installed but unused.
+        Fortify::ignoreRoutes();
     }
 
     /**
