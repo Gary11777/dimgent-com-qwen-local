@@ -8,11 +8,11 @@ One checkbox per step — this file tracks **step-level progress only**. Detaile
 - Verification commands assume the command prefix from plan section 4.0: `PHP=/c/Users/lenovo/.config/herd/bin/php85/php.exe`, run from `/d/Projects/laravel_herd_projects/dimgent-com-qwen-local`; frontend checks via `npm run build|types:check|check`.
 - Decisions are frozen in plan section 1.1 — do not re-decide anything while executing.
 
-**Status:** 0 / 13 steps complete. Launch gate: not passed.
+**Status:** 1 / 13 steps complete. Launch gate: not passed.
 
 ## Steps
 
-- [ ] **Step 1 — Baseline and progress file** (date: ____)
+- [x] **Step 1 — Baseline and progress file** (date: 2026-12-25)
   - `PROGRESS.md` created in project root (goal, plan reference, command prefix, environment versions); versions recorded (PHP, Laravel via `artisan --version`, Node, npm)
   - Baseline green: `"$PHP" artisan test --compact` (full existing suite) and `npm run build`
   - `PROGRESS.md` updated with the baseline results
