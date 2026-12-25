@@ -1,0 +1,10 @@
+name: dimgent-com-qwen-local
+version: 1.0.0
+mcpServers:
+  - name: laravel-boost
+    type: stdio
+    command: C:\Users\lenovo\.config\herd\bin\php85\php.exe
+    args:
+      - D:\Projects\laravel_herd_projects\dimgent-com-qwen-local\artisan
+      - boost:mcp
+    cwd: D:\Projects\laravel_herd_projects\dimgent-com-qwen-local

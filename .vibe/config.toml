@@ -3,3 +3,15 @@ name = 'laravel-boost'
 transport = 'stdio'
 command = 'C:\Users\lenovo\.config\herd\bin\php85\php.exe'
 args = ['D:\Projects\laravel_herd_projects\dimgent-com-qwen-local\artisan', 'boost:mcp']
+
+[[providers]]
+name = "qwen4-local"
+api_base = "http://127.0.0.1:8081/v1"
+api_key_env_var = ""
+extra_headers = { Authorization = "Bearer local" }
+
+[[models]]
+name = "Qwen4-35B-A3B-UD-Q4_K_M"
+provider = "qwen4-local"
+alias = "qwen4-131k"
+auto_compact_threshold = 100000

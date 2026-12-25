@@ -1,0 +1,5 @@
+[[mcp_servers]]
+name = 'laravel-boost'
+transport = 'stdio'
+command = 'C:\Users\lenovo\.config\herd\bin\php85\php.exe'
+args = ['D:\Projects\laravel_herd_projects\dimgent-com-qwen-local\artisan', 'boost:mcp']
