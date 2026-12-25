@@ -8,7 +8,7 @@ One checkbox per step — this file tracks **step-level progress only**. Detaile
 - Verification commands assume the command prefix from plan section 4.0: `PHP=/c/Users/lenovo/.config/herd/bin/php85/php.exe`, run from `/d/Projects/laravel_herd_projects/dimgent-com-qwen-local`; frontend checks via `npm run build|types:check|check`.
 - Decisions are frozen in plan section 1.1 — do not re-decide anything while executing.
 
-**Status:** 2 / 13 steps complete. Launch gate: not passed.
+**Status:** 3 / 13 steps complete. Launch gate: not passed.
 
 ## Steps
 
@@ -22,10 +22,10 @@ One checkbox per step — this file tracks **step-level progress only**. Detaile
   - Deleted: `routes/settings.php`, `app/Providers/FortifyServiceProvider.php`, `config/fortify.php`, `app/Actions/Fortify/`, `app/Http/Controllers/Settings/`, auth/settings/dashboard tests
   - `HandleInertiaRequests::share()` no longer shares `auth`/`sidebarOpen`; full test suite green
 
-- [ ] **Step 3 — Strip auth: frontend** (date: ____)
-  - Deleted: `pages/auth/`, `pages/settings/`, `pages/Dashboard.vue`, auth layouts/components/composables (`Welcome.vue` kept until step 9)
+- [x] **Step 3 — Strip auth: frontend** (date: 2026-12-25)
+  - Deleted: `pages/auth/`, `pages/settings/`, `pages/Dashboard.vue`, auth layouts/components/composables — **and the dashboard app shell** (`AppLayout.vue`, `layouts/app/`, shell components), deleted now per owner decision (plan said keep until step 5). `Welcome.vue` is kept **as the page served at `/`**, with its dead auth nav/imports removed (step 9 deletes the file)
   - `app.ts` layout resolver cleaned, no auth imports remain; `wayfinder:generate` re-run (no auth endpoints in generated files)
-  - `npm run build` + `npm run types:check` green; test suite green
+  - `npm run build` + `npm run types:check` green; test suite green (8 tests / 18 assertions)
 
 - [ ] **Step 4 — Content layer** (date: ____)
   - Six classes in `app/Content/` (one per page), copy transcribed from `drafts/content/`

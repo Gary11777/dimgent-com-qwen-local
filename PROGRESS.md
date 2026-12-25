@@ -47,7 +47,29 @@ Notes: every PHP/artisan run prints cosmetic `Zend OPcache requires Zend Engine 
 - Bootability: app boots fine with `config/fortify.php` deleted (no fallback needed). `User` model, factory, migrations, and both vendor packages untouched.
 - `git diff` verified: changes limited to the files above (+ pre-existing `docs/prompt_step2.md`, preserved). No `resources/` or `public/` changes. Generated frontend files still contain auth endpoints — expected until Step 3.
 
-**Next:** Step 3 — Strip auth: frontend (plan section 4).
+### Step 3 — Strip auth: frontend — DONE (2026-12-25)
+
+- Commands run and results (all green):
+  - `"$PHP" artisan wayfinder:generate` → regenerated `resources/js/actions/` + `resources/js/routes/`; generator removed all stale auth files itself (no manual cleanup needed). Post-generation and post-build greps: **zero** auth leftovers (fortify/passkey/settings/login/register/password/two-factor/verification/profile/security/appearance/user-password/well-known/dashboard); survivors = `home` (`/`), `/up` HealthCheck, storage, Boost browser-logs, Inertia DevTools.
+  - `npm run build` → **success** (exit 0, "✓ built in 1.13s").
+  - `npm run types:check` → **clean** (vue-tsc --noEmit, exit 0).
+  - `"$PHP" artisan test --compact` → **PASS — 8 tests, 8 passed, 18 assertions** (unchanged from Step 2; ~0.7 s).
+  - Final sweep grep over all of `resources/js` for every deleted module (types/auth, composables, layouts, `@/routes/*` auth endpoints, deleted components): **no references remain**.
+- Deleted (44 files, all under `resources/js/`):
+  - `pages/`: `Dashboard.vue`, `auth/` (7), `settings/` (3).
+  - `layouts/` (7): `AppLayout.vue`, `AuthLayout.vue`, `app/` (2), `auth/` (3), `settings/Layout.vue` — **dashboard app shell deleted now (owner-confirmed deviation 1: plan said keep until Step 5; recoverable via `git show HEAD:resources/js/layouts/AppLayout.vue`)**.
+  - `components/` (24, top-level only): auth/settings-specific (`DeleteUser`, `ManagePasskeys`, `ManageTwoFactor`, `TwoFactorSetupModal`, `TwoFactorRecoveryCodes`, `PasskeyItem`, `PasskeyRegister`, `PasskeyVerify`, `PasswordInput`, `AppearanceTabs`) + dashboard shell (`AppShell`, `AppContent`, `AppHeader`, `AppSidebar`, `AppSidebarHeader`, `NavMain`, `NavUser`, `NavFooter`, `UserInfo`, `UserMenuContent`, `AppLogo`, `AppLogoIcon`, `Breadcrumbs`, `PlaceholderPattern`).
+  - `composables/` (3): `useTwoFactorAuth.ts`, `useCurrentUrl.ts`, `useInitials.ts` (`useAppearance.ts` kept — `app.ts` calls `initializeTheme()`).
+  - `types/` (2): `auth.ts`, `navigation.ts` (grep-confirmed unreferenced after deletions).
+- Edited (5 files):
+  - `pages/Welcome.vue` — **minimal edit (owner-confirmed deviation 2: "keep Welcome.vue" = page stays served at `/`)**: dropped `Link` import and the `dashboard`/`login`/`register` route imports, deleted the auth-only `<header>` nav block; everything else byte-identical. Step 9 deletes the file.
+  - `app.ts` — removed AppLayout/AuthLayout/SettingsLayout imports; resolver keeps `Welcome → null`, `default → null` (no layout until Step 5 makes SiteLayout default). Title callback, focus directive, progress color, `initializeTheme()`, `initializeFlashToast()` untouched.
+  - `types/global.d.ts` — removed `Auth` import and `auth`/`sidebarOpen` shared-prop entries; kept `name`, index signature, module augmentations.
+  - `types/index.ts` — re-exports only `./ui` now.
+  - `types/ui.ts` — removed `AppVariant` (grep: used only by deleted AppShell/AppContent); kept `Appearance`, `ResolvedAppearance`, `FlashToast`.
+- Kept as instructed: generic primitives `Heading.vue`, `AlertError.vue`, `InputError.vue`, `TextLink.vue` (temporarily unreferenced; `InputError` reused in Step 12), all of `components/ui/**` (incl. orphaned `ui/sidebar`, `ui/input-otp`), `lib/flashToast.ts`, `lib/utils.ts`, `types/vue-shims.d.ts`. Backend (`app/`, `routes/`, `config/`, `bootstrap/`, `tests/`, `public/`) untouched; no dependencies removed; no commits/branches/stashes. `git status` diff vs pre-step baseline: changes limited to `resources/js/**` + PROGRESS.md + docs/check-list.md.
+
+**Next:** Step 4 — Content layer (plan section 4).
 
 ## Key decisions
 
